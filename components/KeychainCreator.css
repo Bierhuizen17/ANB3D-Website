@@ -1,0 +1,51 @@
+/* Keychain Creator – alle regels staan onder .kc zodat ze de rest van de site niet raken */
+.kc {
+  --kbg: var(--bg, #090909); --kfield: var(--panel, #131210); --kink: var(--text, #e8ecf3);
+  --kmute: var(--muted, #98a3b5); --kline: var(--line, #302a23);
+  --kacc: var(--blue, #b75a32); --kacc2: var(--blue2, #dda06d);
+  display: grid; grid-template-columns: 1fr 340px; background: var(--kbg); color: var(--kink);
+  font: 14px/1.4 Barlow, system-ui, sans-serif;
+}
+.kc-stage { position: relative; background: radial-gradient(ellipse at 50% 40%, #16181c, #050505 70%); min-height: 0; min-width: 0; }
+.kc-stage { background: radial-gradient(ellipse at 50% 35%, #21170f 0, #131210 55%, #090909 100%); }
+.kc-stage canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.kc-info { position: absolute; left: 14px; bottom: 12px; color: var(--kmute); font-size: 13px; pointer-events: none; }
+.kc-panel { position: relative; background: linear-gradient(155deg, #1a1713 0, #131210 42%, var(--kbg) 100%); border-left: 1px solid var(--kline); padding: 16px 18px 22px; overflow: auto; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.kc label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; color: #c3c6cb; }
+.kc label.row { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+.kc label span { display: flex; justify-content: space-between; color: var(--kmute); font-weight: 500; }
+.kc label span b { color: var(--kacc2); }
+.kc textarea, .kc select, .kc input[type="number"] {
+  font: inherit; color: var(--kink); background: var(--kfield); border: 1px solid var(--kline); border-radius: var(--radius-sm, 8px); padding: 8px; width: 100%;
+}
+.kc textarea { resize: vertical; font-size: 18px; font-weight: 700; }
+.kc input[type="range"] { width: 100%; accent-color: var(--kacc2); }
+.kc input[type="checkbox"] { accent-color: var(--kacc2); }
+.kc input[type="color"] { width: 100%; height: 34px; border: 1px solid var(--kline); border-radius: var(--radius-sm, 8px); background: var(--kfield); padding: 2px; }
+.kc :is(textarea, select, input, button):focus-visible { outline: 2px solid #dda06d; outline-offset: 2px; }
+.kc-panel > label:not(.row) { transition: color .16s ease; }
+.kc .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kc .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--kline); border-radius: var(--radius-sm, 8px); overflow: hidden; }
+.kc .seg button { font: inherit; font-weight: 600; background: var(--kfield); color: var(--kink); border: 0; padding: 9px; cursor: pointer; }
+.kc .seg button[aria-pressed="true"] { background: var(--kacc); color: #fff; }
+.kc .go {
+  font: inherit; font-weight: 700; letter-spacing: .04em; background: linear-gradient(135deg, var(--kacc2), var(--kacc)); color: #fff;
+  border: 0; border-radius: var(--radius-sm, 8px); padding: 12px; cursor: pointer; box-shadow: 0 2px 0 #5d321f;
+}
+.kc .go:hover { background: var(--kacc2); box-shadow: 0 5px 20px #b75a3247; }
+.kc .kc-error { color: #ffabab; }
+.kc .go:disabled { opacity: .6; cursor: progress; }
+.kc .go.ghost { background: var(--kfield); box-shadow: none; border: 1px solid var(--kline); }
+.kc-foot { color: var(--kmute); font-size: 12px; text-align: center; letter-spacing: .12em; }
+@media (max-width: 760px) {
+  .kc { grid-template-columns: 1fr; grid-template-rows: 46% 54%; }
+  .kc-panel { border-left: 0; border-top: 0; }
+  .kc-panel::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+    background-image: var(--flow-line); background-size: 320px 100%; background-repeat: repeat-x;
+    animation: copper-line-flow 5s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-panel::before { animation: none; background-position: 50% 0; }
+}

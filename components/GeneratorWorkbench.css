@@ -1,0 +1,138 @@
+.generator-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  height: calc(100vh - var(--nav-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  min-height: 520px;
+  background: #090909;
+  color: var(--text);
+}
+
+@supports (height: 100dvh) {
+  .generator-workbench {
+    height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.generator-preview {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #21170f 0, #0f0d0a 58%, #090909 100%);
+  touch-action: none;
+}
+
+.generator-preview::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 12%, rgba(221, 160, 109, .09), transparent 58%);
+}
+
+.generator-preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.generator-status,
+.generator-hint {
+  position: absolute;
+  z-index: 1;
+  color: #b6c1d2;
+  font-size: .82rem;
+  pointer-events: none;
+}
+
+.generator-status { top: 14px; left: 16px; }
+.generator-hint { bottom: 10px; left: 16px; margin: 0; color: var(--muted); }
+
+.generator-panel {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 18px 20px 30px;
+  border-left: 1px solid var(--line);
+  background: linear-gradient(155deg, #1a1713 0, #131210 42%, #090909 100%);
+}
+
+.generator-panel .tool-brand-logo { width: min(100%, 190px); max-height: 95px; }
+.generator-panel .tool-brand h1 { font-size: 15px; }
+.generator-description { margin: 12px 0 18px; color: var(--muted); font-size: .92rem; }
+.generator-preset { display: block; margin: 12px 0; color: var(--silver); font-size: .88rem; }
+.generator-preset select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 8px);
+  background: #0a0e16;
+  color: var(--text);
+  font: inherit;
+}
+.generator-panel :is(select, input, button) { transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; }
+.generator-panel :is(select, input, button):focus-visible { outline: 2px solid #dda06d; outline-offset: 2px; }
+.generator-panel select:hover:not(:disabled) { border-color: #a75530; }
+
+.generator-controls { margin-top: 18px; }
+.generator-controls h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--blue2);
+  font: 700 .88rem "Exo 2", system-ui, sans-serif;
+}
+
+.generator-controls h2::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background-image: var(--flow-line);
+  background-size: 320px 100%;
+  animation: copper-line-flow 5s linear infinite;
+}
+
+.generator-range { display: block; margin: 12px 0; color: var(--silver); font-size: .88rem; }
+.generator-range span { display: flex; justify-content: space-between; gap: 12px; }
+.generator-range output { color: var(--blue2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.generator-range input { display: block; width: 100%; margin-top: 4px; accent-color: var(--blue); }
+
+.generator-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 18px 0;
+  color: var(--silver);
+}
+
+.generator-check input { accent-color: var(--blue); }
+
+.generator-download {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-sm, 8px);
+  box-shadow: 0 8px 24px rgba(183, 90, 50, .18);
+  color: #fff;
+  background: linear-gradient(180deg, #c46d40, #944d2d);
+  font: 700 1rem "Exo 2", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.generator-download:hover { background: linear-gradient(180deg, #dda06d, #b75a32); box-shadow: 0 10px 28px rgba(183, 90, 50, .32); }
+.generator-download:disabled { opacity: .55; cursor: wait; }
+.generator-note { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+.generator-error { color: #ff9a9a; font-size: .86rem; }
+
+@media (max-width: 800px) {
+  .generator-workbench { height: auto; min-height: 0; grid-template-columns: 1fr; }
+  .generator-preview { height: min(56vh, 500px); min-height: 300px; }
+  .generator-panel { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generator-controls h2::after { animation: none; background-position: 50% 0; }
+}

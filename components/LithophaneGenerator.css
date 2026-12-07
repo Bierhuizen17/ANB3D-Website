@@ -1,0 +1,52 @@
+/* Lithofaan Generator – alles onder .litho */
+.litho {
+  --lbg: var(--bg, #090909); --lline: var(--line, #302a23); --ltx: var(--text, #e8ecf3);
+  --lmut: var(--muted, #98a3b5); --lsi: var(--silver, #c9ced6); --lbl: var(--blue2, #dda06d);
+  display: flex; flex-direction: column; background: linear-gradient(145deg, #1a1713 0, #131210 46%, var(--lbg) 100%); color: var(--ltx);
+  font: 14px/1.45 Barlow, system-ui, sans-serif;
+}
+.litho-main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; flex: 1; min-height: 0; }
+.litho aside { position: relative; background: linear-gradient(155deg, #1a1713 0, #131210 42%, #090909 100%); border-left: 1px solid var(--lline); padding: 16px; overflow: auto; min-height: 0; }
+.litho .view { position: relative; background: radial-gradient(circle at 50% 36%, #21170f, #131210 58%, #090909 100%); min-height: 0; }
+.litho .view > div:first-child { position: absolute; inset: 0; }
+.litho .view canvas { display: block; }
+.litho h3 { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; font: 600 12px/1.4 "Exo 2", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--lsi); }
+.litho h3:after {
+  content: ""; flex: 1; height: 2px; background-image: var(--flow-line); background-size: 320px 100%; background-repeat: repeat-x;
+  animation: copper-line-flow 5s linear infinite;
+}
+.litho .row { margin: 9px 0; }
+.litho .row label { display: flex; justify-content: space-between; color: var(--lsi); font-size: 13px; }
+.litho .row output { color: var(--lbl); }
+.litho input[type="range"] { width: 100%; accent-color: var(--lbl); }
+.litho select, .litho input[type="color"] { width: 100%; padding: 6px; background: var(--panel, #131210); color: var(--ltx); border: 1px solid var(--lline); border-radius: var(--radius-sm, 8px); }
+.litho :is(select, input, button):focus-visible { outline: 2px solid #dda06d; outline-offset: 2px; }
+.litho :is(select, input, button) { transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; }
+.litho .chk { display: flex; gap: 8px; align-items: center; margin: 8px 0; color: var(--lsi); }
+.litho .btn { display: block; width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid var(--lline); background: #1b1f25; color: var(--ltx); cursor: pointer; font: inherit; text-align: center; }
+.litho .btn.pri { background: linear-gradient(180deg, #c46d40, #944d2d); border-color: #c46d40; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+.litho .btn:hover:not(:disabled) { border-color: #dda06d; box-shadow: 0 8px 22px rgba(183, 90, 50, .18); }
+.litho .btn:disabled { opacity: .5; cursor: wait; }
+.litho .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.litho .tabs button { padding: 8px 4px; border: 1px solid var(--lline); background: #0e1013; color: var(--lmut); border-radius: 8px; cursor: pointer; font: inherit; }
+.litho .tabs button.on { color: #fff; background: linear-gradient(180deg, #c46d40, #944d2d); border-color: #c46d40; }
+.litho .note { color: var(--lmut); font-size: 12px; }
+.litho .hint { position: absolute; left: 14px; bottom: 10px; color: var(--lmut); font-size: 12px; pointer-events: none; }
+@media (max-width: 800px) {
+  .litho.toolpage { height: auto; }
+  .litho-main { grid-template-columns: 1fr; }
+  .litho aside { border-left: 0; border-top: 0; }
+  .litho aside::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+    background-image: var(--flow-line); background-size: 320px 100%; background-repeat: repeat-x;
+    animation: copper-line-flow 5s linear infinite;
+  }
+  .litho .view { height: 60vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .litho h3::after,
+  .litho aside::before {
+    animation: none;
+    background-position: 50% 0;
+  }
+}

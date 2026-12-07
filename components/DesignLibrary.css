@@ -1,0 +1,63 @@
+.design-library {
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid #302a23;
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(36, 29, 22, .82), rgba(19, 18, 16, .92));
+  color: #efe7df;
+}
+
+.design-library h2 {
+  margin: 0 0 6px;
+  color: #dda06d;
+  font: 700 .9rem/1.3 "Exo 2", system-ui, sans-serif;
+}
+
+.design-library p {
+  margin: 0 0 10px;
+  color: #c9b9a8;
+  font-size: .76rem;
+  line-height: 1.45;
+}
+
+.design-library-save,
+.design-library-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+  margin: 8px 0;
+}
+
+.design-library-select {
+  display: block;
+  margin: 8px 0;
+  color: #d7c9bb;
+  font-size: .78rem;
+}
+
+.design-library input:not([type="file"]),
+.design-library select,
+.design-library button {
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid #302a23;
+  border-radius: 5px;
+  background: #131210;
+  color: #f4ece4;
+  font: inherit;
+  font-size: .76rem;
+}
+
+.design-library select { display: block; width: 100%; margin-top: 5px; }
+.design-library button { cursor: pointer; }
+.design-library button:hover:not(:disabled) { border-color: #dda06d; background: #2b2017; }
+.design-library button:disabled { opacity: .48; cursor: not-allowed; }
+.design-library :is(input, select, button):focus-visible { outline: 2px solid #dda06d; outline-offset: 2px; }
+.design-library-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.design-library .design-library-message { margin: 9px 0 0; color: #a9d8bd; }
+.design-library .design-library-message.error { color: #ffabab; }
+
+@media (max-width: 420px) {
+  .design-library-actions { grid-template-columns: 1fr; }
+}

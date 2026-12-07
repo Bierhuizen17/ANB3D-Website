@@ -1,0 +1,44 @@
+/* Vaas Generator – alle regels zijn onder .vaas gehangen zodat ze de rest van de site niet raken */
+.vaas {
+  --tx: var(--text, #e8ecf3); --mut: var(--muted, #98a3b5); --ac: var(--blue2, #dda06d);
+  --sv: var(--silver, #c9ced6); --vline: var(--line, #302a23); --vpanel: var(--panel, #131210);
+  background: linear-gradient(145deg, #1a1713 0, #131210 52%, #090909 100%); color: var(--tx);
+  font: 15px/1.4 Barlow, system-ui, sans-serif;
+}
+.vaas .stage { display: grid; grid-template-columns: 1fr; }
+.vaas .view { height: 46vh; min-height: 280px; position: relative; touch-action: none; background: radial-gradient(ellipse at 50% 42%, #21170f 0, #131210 55%, #090909 100%); }
+.vaas .view canvas { display: block; width: 100%; height: 100%; }
+.vaas .info { position: absolute; left: 10px; bottom: 8px; color: var(--mut); font-size: 12px; pointer-events: none; }
+.vaas .panel { padding: 16px 18px 32px; max-width: 720px; width: 100%; margin: 0 auto; }
+.vaas .panel h2 { font: 600 13px/1.4 "Exo 2", system-ui, sans-serif; color: var(--ac); text-transform: uppercase; letter-spacing: 1px; margin: 22px 0 8px; }
+
+@media (min-width: 960px) {
+  .vaas { height: calc(100vh - var(--nav-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
+  .vaas .stage { grid-template-columns: minmax(0, 1fr) 420px; flex: 1; min-height: 0; }
+  .vaas .view { height: 100%; }
+  .vaas .panel { overflow-y: auto; max-width: none; border-left: 1px solid var(--vline); }
+}
+@supports (height: 100dvh) {
+  @media (min-width: 960px) {
+    .vaas { height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  }
+}
+
+.vaas .row { display: grid; grid-template-columns: 1fr 64px; gap: 4px 10px; align-items: center; margin: 8px 0; }
+.vaas .row label { color: var(--sv); font-size: 13px; }
+.vaas .row output { text-align: right; color: var(--ac); font-variant-numeric: tabular-nums; font-size: 13px; }
+.vaas .row input { grid-column: 1 / 3; width: 100%; accent-color: var(--ac); }
+
+.vaas .g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.vaas .wide { grid-column: 1 / 3; }
+.vaas select, .vaas button, .vaas input[type="text"] {
+  background: var(--vpanel); color: var(--tx); border: 1px solid var(--vline);
+  border-radius: var(--radius-sm, 8px); padding: 10px 12px; font: inherit; width: 100%;
+}
+.vaas button { cursor: pointer; }
+.vaas button:hover { border-color: var(--ac); }
+.vaas :is(select, button, input):focus-visible { outline: 2px solid #dda06d; outline-offset: 2px; }
+.vaas :is(select, button, input) { transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; }
+.vaas button.primary { background: linear-gradient(135deg, #c46d40, #944d2d); border-color: #c46d40; color: #fff; font-weight: 600; margin-top: 16px; box-shadow: 0 8px 24px rgba(183, 90, 50, .2); }
+.vaas button:disabled { opacity: .5; cursor: progress; }
+.vaas .msg { color: var(--mut); font-size: 12px; margin: 8px 0 0; min-height: 16px; }

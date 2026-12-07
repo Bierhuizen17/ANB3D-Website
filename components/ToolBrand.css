@@ -1,0 +1,57 @@
+.tool-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 6px;
+  text-align: center;
+}
+
+.tool-brand-logo {
+  display: block;
+  width: min(100%, 240px);
+  height: auto;
+  max-height: 130px;
+  object-fit: contain;
+}
+
+.tool-brand h1 {
+  margin: 0;
+  color: #c9ced6;
+  font: 400 16px/1.3 "Exo 2", system-ui, sans-serif;
+}
+
+.tool-brand h1 b {
+  color: var(--blue2, #dda06d);
+  font-weight: 400;
+}
+
+.tool-brand-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  color: #8b8f96;
+  font-size: 11px;
+  letter-spacing: .18em;
+}
+
+.tool-brand-caption::before,
+.tool-brand-caption::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background-image: var(--flow-line);
+  background-size: 320px 100%;
+  background-repeat: repeat-x;
+  animation: copper-line-flow 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-brand-caption::before,
+  .tool-brand-caption::after {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
