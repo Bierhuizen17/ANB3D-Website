@@ -28,7 +28,7 @@ jobs:
       #   env: { NEXT_PUBLIC_BASE_PATH: /repo }
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+          NEXT_PUBLIC_BASE_PATH: /ANB3D-Website
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
